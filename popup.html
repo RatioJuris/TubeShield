@@ -26,7 +26,12 @@
     <section class="stats" aria-label="Blocking statistics">
       <div class="stat">
         <span id="adsBlocked">0</span>
-        <small>Ads blocked</small>
+        <small>Ads blocked/hidden</small>
+      </div>
+
+      <div class="stat">
+        <span id="netBlocked">0</span>
+        <small>Network-ad counters</small>
       </div>
 
       <div class="stat">
@@ -36,7 +41,7 @@
 
       <div class="stat total">
         <span id="totalBlocked">0</span>
-        <small>Total ad blocks counted</small>
+        <small>Total counted</small>
       </div>
     </section>
 
@@ -45,14 +50,21 @@
     </p>
 
     <div class="actions">
+      <button id="blockCurrent" type="button">
+        Block this site
+      </button>
       <button id="options" type="button">
         Options
       </button>
+    </div>
 
+    <div class="actions" style="margin-top:8px;">
       <button id="reset" type="button">
         Reset statistics
       </button>
     </div>
+
+    <p id="popupStatus" class="popup-status" aria-live="polite"></p>
   </main>
 
   <script src="popup.js"></script>

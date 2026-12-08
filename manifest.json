@@ -2,17 +2,19 @@
   "manifest_version": 3,
   "name": "TubeShield",
   "short_name": "TubeShield",
-  "version": "1.0.1",
-  "description": "TubeShield by RatioJuris — browser-side ad hiding and configurable video-site blocking.",
+  "version": "2026.12.8.2",
+  "version_name": "2026.12.08.02",
+  "description": "TubeShield by RatioJuris - blocks ads across all sites, including video streaming, and reduces clickbait/forced redirects.",
   "author": "RatioJuris",
   "homepage_url": "https://ratiojuris.github.io/TubeShield/",
-  "minimum_chrome_version": "101",
+  "minimum_chrome_version": "111",
   "permissions": [
     "storage",
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "activeTab"
   ],
   "host_permissions": [
-    "*://*.youtube.com/*"
+    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
@@ -37,13 +39,49 @@
       "matches": [
         "*://www.youtube.com/*",
         "*://youtube.com/*",
-        "*://m.youtube.com/*"
+        "*://m.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://www.youtube-nocookie.com/*"
       ],
       "js": [
         "content.js"
       ],
-      "run_at": "document_start"
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-guard-main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-generic.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "exclude_matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://www.youtube-nocookie.com/*"
+      ]
     }
   ],
   "options_page": "options.html"
 }
+
+
+

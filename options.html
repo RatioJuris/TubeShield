@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TubeShield — Options</title>
+  <title>TubeShield - Options</title>
   <link rel="stylesheet" href="options.css">
 </head>
 
@@ -15,48 +15,109 @@
     <div class="byline">by RatioJuris</div>
     <h1>Options</h1>
     <p>
-      Configure ad blocking and the sites or domains that TubeShield should block.
+      Configure ad blocking across all sites (including video streaming), reduce clickbait/forced redirects, and optionally block whole sites.
     </p>
   </header>
 
+  <section class="card">
+    <label class="toggle">
+      <input id="networkAdBlocking" type="checkbox">
+
+      <span>
+        <strong>Enable network ad blocking (all sites)</strong>
+        <small>
+          Blocks common ad and video-ad requests (scripts, media, images, frames) using dynamic rules.
+          Applies to public and private sites, including streaming/video pages.
+        </small>
+      </span>
+    </label>
+  </section>
+
+  <section class="card">
+    <label class="toggle">
+      <input id="cosmeticAdBlocking" type="checkbox">
+
+      <span>
+        <strong>Enable cosmetic ad hiding (all sites)</strong>
+        <small>
+          Hides common ad containers/banners/overlays in pages when they appear.
+        </small>
+      </span>
+    </label>
+  </section>
+
+  <section class="card">
+    <label class="toggle">
+      <input id="popupBlocking" type="checkbox">
+
+      <span>
+        <strong>Enable clickbait / forced-redirect protection</strong>
+        <small>
+          Blocks common popup/redirect tricks (no-gesture window.open, suspicious cross-origin redirects, clickjacking overlays).
+          This reduces cases where a click opens another website without clear intent. It cannot safely block every legitimate navigation.
+        </small>
+      </span>
+    </label>
+  </section>
+
+  <section class="card">
+    <label class="toggle">
+      <input id="remoteBlocklistEnabled" type="checkbox">
+      <span>
+        <strong>Enable remote ad-domain blocklists (optional)</strong>
+        <small>
+          Fetches plain-text domain/hosts blocklists from URLs you provide and merges them into network blocking.
+          Useful for rotating explicit/sensitive-site ad domains. Only enable sources you trust.
+        </small>
+      </span>
+    </label>
+    <p class="hint" style="margin-top:10px;">
+      One URL per line. Supported formats: plain domains, hosts (`0.0.0.0 domain`), or AdBlock-style `||domain^` lines.
+      Default source: Peter Lowe's ad server list. You can add HaGeZi / The Block List Project raw lists.
+    </p>
+    <textarea id="remoteBlocklists" spellcheck="false" aria-label="Remote blocklist URLs" style="min-height:110px;"></textarea>
+    <div class="actions">
+      <button id="syncBlocklists" class="secondary" type="button">Sync blocklists now</button>
+    </div>
+    <div id="syncStatus" class="hint" aria-live="polite"></div>
+  </section>
 
   <section class="card">
     <label class="toggle">
       <input id="youtubeAdBlocking" type="checkbox">
 
       <span>
-        <strong>Enable ad blocking</strong>
+        <strong>Enable YouTube ad handling</strong>
         <small>
-          Hides supported advertising elements and attempts to skip active video ads.
+          YouTube-specific handling: mutes/hides the player during ads and clicks skip when available.
+          Works together with network/cosmetic blocking.
         </small>
       </span>
     </label>
   </section>
-
 
   <section class="card">
     <label class="toggle">
       <input id="blockSitesEnabled" type="checkbox">
 
       <span>
-        <strong>Enable blocked-sites list</strong>
+        <strong>Enable blocked-sites list (whole-site block)</strong>
         <small>
-          When enabled, each entry below blocks the site's main page/request.
+          When enabled, each entry below blocks the site's main page/frame. Use this to block a site entirely.
+          You can also use the popup's "Block this site" button on the current tab.
         </small>
       </span>
     </label>
   </section>
-
 
   <section class="card">
 
     <h2>Blocked sites / URLs</h2>
 
     <p class="hint">
-      Enter one domain or URL pattern per line.
-      The programmed defaults are included below.
-      The blocked-sites feature is disabled by default so ad blocking
-      can operate normally.
+      Enter one domain or URL per line (full URLs are accepted; TubeShield extracts the domain).
+      This works for any site type, including explicit/adult domains you do not want to type into the address bar again.
+      You can also add the current site from the popup. Whole-site blocking is disabled by default so ad blocking can operate normally.
     </p>
 
     <textarea
@@ -64,7 +125,6 @@
       spellcheck="false"
       aria-label="Blocked sites and URL patterns"
     ></textarea>
-
 
     <div class="actions">
       <button
@@ -92,7 +152,6 @@
 
   </section>
 
-
   <section class="card">
 
     <h2>Statistics</h2>
@@ -101,7 +160,12 @@
 
       <div>
         <strong id="ads">0</strong>
-        <span>Ads blocked</span>
+        <span>Ads hidden/skipped</span>
+      </div>
+
+      <div>
+        <strong id="netads">0</strong>
+        <span>Network ad counters</span>
       </div>
 
       <div>
@@ -111,10 +175,15 @@
 
       <div>
         <strong id="total">0</strong>
-        <span>Total ad blocks counted</span>
+        <span>Total counted</span>
       </div>
 
     </div>
+
+    <p class="hint">
+      Note: network blocking happens in the browser's network engine; the "network" counter is only incremented when reported by extension components.
+      Cosmetic/player handling counts are local detections.
+    </p>
 
     <button
       id="resetStats"
@@ -126,7 +195,6 @@
 
   </section>
 
-
   <footer>
 
     <a
@@ -137,7 +205,7 @@
       GitHub
     </a>
 
-    <span>•</span>
+    <span>&bull;</span>
 
     <a
       href="https://ratiojuris.github.io/TubeShield/"
@@ -147,7 +215,7 @@
       Homepage
     </a>
 
-    <span>•</span>
+    <span>&bull;</span>
 
     <a
       href="https://ratiojuris.github.io/TubeShield/privacy.html"
@@ -157,7 +225,7 @@
       Privacy
     </a>
 
-    <span>•</span>
+    <span>&bull;</span>
 
     <a
       href="https://ratiojuris.github.io/TubeShield/terms.html"
@@ -167,7 +235,7 @@
       Terms
     </a>
 
-    <span>•</span>
+    <span>&bull;</span>
 
     <a
       href="https://ratiojuris.github.io/TubeShield/contact.html"
@@ -184,3 +252,4 @@
 <script src="options.js"></script>
 </body>
 </html>
+
